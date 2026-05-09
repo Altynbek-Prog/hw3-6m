@@ -1,23 +1,64 @@
-import logo from './logo.svg';
-import './App.css';
+import { useEffect, useState } from "react";
 
 function App() {
+  const [num, setNum] = useState(() => {
+    const savedNum = localStorage.getItem("number");
+    return savedNum ? Number(savedNum) : 0;
+  });
+
+  useEffect(() => {
+    localStorage.setItem("number", num);
+  }, [num]);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <div className="container">
+      <h1>{num}</h1>
+
+      <div className="buttons">
+        <button className="green-btn"
+          onClick={() => {
+            if (num < 15) {
+              setNum(num + 1);
+            }
+          }}
         >
-          Learn React
-        </a>
-      </header>
+          +1
+        </button>
+
+        <button className="red-btn"
+          onClick={() => {
+            if (num > 0) {
+              setNum(num - 1);
+            }
+          }}
+        >
+          -1
+        </button>
+
+        <button className="green-btn"
+          onClick={() => {
+            if (num <= 10) {
+              setNum(num + 5);
+            }
+          }}
+        >
+          +5
+        </button>
+
+        <button className="red-btn"
+          onClick={() => {
+            if (num >= 5) {
+              setNum(num - 5);
+            }
+          }}
+        >
+          -5
+        </button>
+
+        <button className="reset" onClick={() => setNum(0)}>
+          reset
+        </button>
+      </div>
     </div>
   );
 }
