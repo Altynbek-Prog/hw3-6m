@@ -1,0 +1,11 @@
+[33mcommit b87503dc1ff97294c7ee85a8b8db91fb503a5251[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m
+Author: Altynbek-Prog <altyn.sky00@gmail.com>
+Date:   Sat May 9 16:51:05 2026 +0600
+
+    first commit
+
+[33mcommit bfaee0e8b6d517e65ec12d9fdae784a771ce7f6c[m
+Author: Altynbek-Prog <altyn.sky00@gmail.com>
+Date:   Sat May 9 16:36:47 2026 +0600
+
+    Initialize project using Create React App
