@@ -1,61 +1,32 @@
-import { useEffect, useState } from "react";
+import "./App.css";
+import useCounterStore from "./store";
 
 function App() {
-  const [num, setNum] = useState(() => {
-    const savedNum = localStorage.getItem("number");
-    return savedNum ? Number(savedNum) : 0;
-  });
-
-  useEffect(() => {
-    localStorage.setItem("number", num);
-  }, [num]);
+  const { num, plusOne, minusOne, plusFive, minusFive, reset } =
+    useCounterStore();
 
   return (
     <div className="container">
       <h1>{num}</h1>
 
       <div className="buttons">
-        <button className="green-btn"
-          onClick={() => {
-            if (num < 15) {
-              setNum(num + 1);
-            }
-          }}
-        >
+        <button className="green-btn" onClick={plusOne}>
           +1
         </button>
 
-        <button className="red-btn"
-          onClick={() => {
-            if (num > 0) {
-              setNum(num - 1);
-            }
-          }}
-        >
+        <button className="red-btn" onClick={minusOne}>
           -1
         </button>
 
-        <button className="green-btn"
-          onClick={() => {
-            if (num <= 10) {
-              setNum(num + 5);
-            }
-          }}
-        >
+        <button className="green-btn" onClick={plusFive}>
           +5
         </button>
 
-        <button className="red-btn"
-          onClick={() => {
-            if (num >= 5) {
-              setNum(num - 5);
-            }
-          }}
-        >
+        <button className="red-btn" onClick={minusFive}>
           -5
         </button>
 
-        <button className="reset" onClick={() => setNum(0)}>
+        <button className="reset" onClick={reset}>
           reset
         </button>
       </div>
